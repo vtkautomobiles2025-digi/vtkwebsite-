@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VTK CITROËN — PREMIUM LIGHT THEME
+   White base · VTK teal accent · photography-led
+   ============================================================ */
+
+@theme {
+  /* VTK Automobiles brand teal, sampled from the logo */
+  --color-brand: #00828f;
+  --color-brand-deep: #00595f;
+  --color-brand-bright: #16a8b6;
+  --color-brand-tint: #eef8f9;
+
+  /* ink */
+  --color-ink: #0e1113;
+  --color-ink-2: #1b2023;
+  --color-ink-soft: #41484c;
+  --color-ink-muted: #767e83;
+
+  /* surfaces */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6f7f7;
+  --color-surface-warm: #f1f2f2;
+  --color-surface-dark: #0e1113;
+
+  --color-line: #e2e5e6;
+  --color-line-soft: #eef0f0;
+  --color-line-dark: #272d30;
+
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.25rem;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* ---------- typography ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 112;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.display-tight {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- components ---------- */
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 100;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1.0625rem 2.25rem;
+    border-radius: 0;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-deep);
+  }
+
+  .btn-dark {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: var(--color-brand);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .btn-ghost-light {
+    border: 1px solid rgb(255 255 255 / 0.4);
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost-light:hover {
+    background: #fff;
+    color: var(--color-ink);
+    border-color: #fff;
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    border-color: var(--color-brand);
+    box-shadow: 0 24px 60px -32px rgb(14 17 19 / 0.22);
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+}
+
+/* ---------- photo treatment ---------- */
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-warm);
+}
+
+.img-fallback {
+  background: linear-gradient(135deg, #e9ebeb 0%, #f6f7f7 48%, #e2e5e6 100%);
+  position: relative;
+}
+.img-fallback::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(14 17 19 / 0.26);
+  text-align: center;
+  padding: 1.5rem;
+}
+.img-fallback-dark {
+  background: radial-gradient(120% 120% at 30% 20%, #232a2d 0%, #141819 55%, #0e1113 100%);
+}
+.img-fallback-dark::after {
+  color: rgb(255 255 255 / 0.28);
+}
+
+/* ---------- model band ---------- */
+
+/* oversized outlined wordmark sitting behind the car */
+.ghost-word {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 120;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  line-height: 0.78;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.17);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* photo melts into the dark surface instead of sitting on it as a rectangle */
+.photo-feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* soft spotlight under the car */
+.car-glow::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 118%;
+  height: 86%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgb(22 168 182 / 0.40) 0%,
+    rgb(0 130 143 / 0.16) 40%,
+    transparent 72%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+/* ground shadow beneath the car */
+.car-shadow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 62%;
+  height: 7%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.55) 0%, transparent 72%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+/* faint chevron motif */
+.chevron-motif {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.05;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes kenburns {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.13); }
+}
+.kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide-up {
+  animation: slideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes barFill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.rule { height: 1px; background: var(--color-line); }
+.rule-dark { height: 1px; background: var(--color-line-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
