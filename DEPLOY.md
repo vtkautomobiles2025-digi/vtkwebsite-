@@ -1,64 +1,27 @@
-# Deploying this site
 
-The files in this folder ARE the project root. `package.json` must sit at the
-top level of your GitHub repository — not inside another folder. That is the
-one thing that breaks the Vercel build.
+## Security patch — 31 December 2026
 
-## 1. Extract
+Vercel blocks deploys of Next.js versions affected by CVE-2025-66478, a
+CVSS 10.0 unauthenticated remote code execution flaw in the React Server
+Components protocol. The build fails outright with "Vulnerable version of
+Next.js detected".
 
-Extract this zip. You should see `package.json`, `src` and `public` sitting
-directly in the folder you extracted to — not inside a further subfolder.
+This copy is patched:
 
-Do not extract into OneDrive (Downloads, Documents and Desktop are often synced
-to OneDrive). OneDrive keeps files as cloud placeholders and Git reads them as
-empty, so files silently fail to commit. Use a path OneDrive does not touch:
+| Package | Was | Now |
+|---|---|---|
+| next | 15.5.4 | 15.5.31 |
+| postcss | 8.5.x (via next) | 8.5.35, pinned by `overrides` |
+| sharp | 0.34.5 (via next) | 0.35.6, pinned by `overrides` |
 
-    C:\Projects\vtk-citroen
+`npm audit` reports zero vulnerabilities. Staying on the 15.5 line means no
+breaking changes — Next 16 would have required config and lint migration.
 
-## 2. Check these survived extraction
+The `overrides` block in package.json forces patched versions of two packages
+that Next pulls in itself. Do not remove it; `npm install` will quietly fall
+back to the vulnerable versions.
 
-Two folders are named with square brackets. Next.js needs them for the model
-and showroom pages, and some Windows extractors mishandle them. Confirm both
-files exist before pushing:
+Commit `package.json` AND `package-lock.json` together — Vercel installs from
+the lockfile, so a stale lockfile reinstates the old versions and the deploy
+is blocked again.
 
-    src\app\models\[slug]\page.tsx
-    src\app\showroom\[slug]\page.tsx
-
-If they are missing, re-extract with 7-Zip. Never rename these folders.
-
-## 3. Publish to GitHub
-
-In GitHub Desktop: File > Add local repository, and choose the folder that
-CONTAINS package.json — the same folder this file is in. Publish as private.
-
-Before pushing, check the Changes list includes `src/...` files. If `src` is
-not listed, it will not reach GitHub and the build will fail.
-
-## 4. Import to Vercel
-
-Add New > Project > import the repo.
-
-- Framework Preset: Next.js (Vercel detects this automatically when
-  package.json is at the repo root — if it says "Other", the repo structure
-  is wrong, so fix step 3 rather than overriding it here)
-- Root Directory: ./
-- Environment Variables: none
-- Build settings: leave as they are
-
-Deploy. It takes about two minutes and gives you a .vercel.app URL.
-
-## 5. Domain
-
-Show the client the .vercel.app URL first. Once approved, add vtkcitroen.in
-under Settings > Domains and point the DNS at Vercel.
-
-The domain is set in `src/lib/site.ts` as `SITE.url`. If the live domain ends
-up different, change it there — it feeds the sitemap, canonical URLs and the
-schema markup.
-
-## 6. After the domain is live
-
-- Google Search Console: verify the domain, submit vtkcitroen.in/sitemap.xml
-- Google Business Profile: add the website link to all three listings
-
-See HANDOVER.md for what is still outstanding in the site itself.
