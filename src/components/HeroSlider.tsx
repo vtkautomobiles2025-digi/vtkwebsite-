@@ -11,6 +11,8 @@ export type Slide = {
   line: string;
   price?: string;
   href: string;
+  /** True when the banner already carries its own headline — overlay copy is suppressed. */
+  bakedText?: boolean;
   position?: string;
 };
 
@@ -19,6 +21,7 @@ const DURATION = 6500;
 export default function HeroSlider({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const go = useCallback(
@@ -27,179 +30,236 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
   );
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || reduced) return;
     timer.current = setTimeout(() => go(index + 1), DURATION);
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [index, paused, go]);
+  }, [index, paused, reduced, go]);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  const active = slides[index];
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") go(index - 1);
+    if (e.key === "ArrowRight") go(index + 1);
+  };
 
   return (
     <section
-      className="relative w-full bg-surface-warm"
+      className="relative w-full overflow-hidden bg-ink"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onKeyDown={onKey}
+      tabIndex={-1}
       aria-roledescription="carousel"
       aria-label="Citroën range"
     >
-      {/* photo stage */}
-      <div className="relative h-[54vh] min-h-[320px] w-full overflow-hidden lg:h-[86vh] lg:min-h-[620px]">
-        {slides.map((s, i) => (
-          <div
-            key={s.title}
-            className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
-            aria-hidden={i !== index}
-          >
-            <Image
-              src={s.image}
-              alt={s.title}
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              style={{ objectPosition: s.position ?? "62% 50%" }}
-              className={`object-cover ${i === index ? "kenburns" : ""}`}
-            />
-          </div>
-        ))}
+      {/* 2.5:1 — the banners' own shape, so nothing is ever cropped on desktop.
+          Taller on small screens so the copy has somewhere to sit. */}
+      <div className="relative aspect-[5/2] w-full">
+        {slides.map((s, i) => {
+          const on = i === index;
+          return (
+            <div
+              key={s.title}
+              className={`absolute inset-0 transition-opacity duration-[1100ms] ease-out ${
+                on ? "z-10 opacity-100" : "pointer-events-none opacity-0"
+              }`}
+              aria-hidden={!on}
+            >
+              <Image
+                src={s.image}
+                alt={s.title}
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className={`object-cover object-[70%_center] lg:object-center ${
+                  on && !reduced ? "kenburns" : ""
+                }`}
+              />
+              {/* just enough shading on the left for white text to hold up */}
+              <div className="absolute inset-0 hidden bg-gradient-to-r from-ink/75 via-ink/15 to-transparent lg:block" />
+            </div>
+          );
+        })}
 
-        {/* soft white falloff so the panel sits into the photo rather than on top of it */}
+        {/* ---------- overlay ---------- */}
         <div
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        style={{
-          background:
-            "linear-gradient(100deg, #fff 0%, rgba(255,255,255,0.97) 28%, rgba(255,255,255,0.80) 44%, rgba(255,255,255,0.28) 64%, rgba(255,255,255,0) 82%)",
-        }}
-        />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-surface-warm to-transparent" />
+          className={`pointer-events-none absolute inset-0 z-20 hidden lg:flex ${
+            slides[index].bakedText ? "items-end pb-14" : "items-center"
+          }`}
+        >
+          <div className="shell w-full">
+            <div className="relative max-w-lg">
+              {slides.map((s, i) => (
+                <div
+                  key={s.title}
+                  className={`transition-all duration-700 ease-out ${
+                    i === index
+                      ? "pointer-events-auto relative opacity-100"
+                      : "pointer-events-none absolute inset-0 translate-y-4 opacity-0"
+                  }`}
+                  aria-hidden={i !== index}
+                >
+                  {!s.bakedText && (
+                    <>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                        Authorised Citroën Dealer · Chennai
+                      </p>
 
-        {/* copy panel — desktop, floated over the photo */}
-        <div className="absolute inset-y-0 left-0 hidden items-center lg:flex">
-          <div className="shell">
-            <div key={index} className="slide-up max-w-xl">
-              <p className="eyebrow text-brand">Authorised Citroën Dealer · Chennai</p>
+                      {s.nameplate ? (
+                        <Image
+                          src={s.nameplate}
+                          alt={s.title}
+                          width={520}
+                          height={150}
+                          priority={i === 0}
+                          className="mt-4 h-auto max-h-12 w-auto max-w-[250px] object-contain object-left drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:max-h-14 sm:max-w-[300px]"
+                        />
+                      ) : (
+                        <h1
+                          className="mt-3 text-3xl leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] sm:text-4xl lg:text-[2.6rem]"
+                          style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}
+                        >
+                          {s.title}
+                        </h1>
+                      )}
 
-              {active.nameplate ? (
-                <div className="mt-7">
-                  <Image
-                    src={active.nameplate.replace(".png", "-dark.png")}
-                    alt={active.title}
-                    width={560}
-                    height={170}
-                    priority={index === 0}
-                    className="h-auto max-h-16 w-auto max-w-[420px] object-contain object-left xl:max-h-20 xl:max-w-[520px]"
-                  />
+                      <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)] sm:text-[15px]">
+                        {s.line}
+                      </p>
+
+                      {s.price && (
+                        <div className="mt-5 inline-flex items-baseline gap-2 border border-white/25 bg-ink/40 px-4 py-2 backdrop-blur-sm">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/60">
+                            Starts at
+                          </span>
+                          <span className="text-lg font-semibold text-white">{s.price}</span>
+                          <span className="text-[10px] text-white/50">ex-showroom</span>
+                        </div>
+                      )}
+                    </>
+                  )}
+
+                  <div className={`flex flex-wrap gap-3 ${s.bakedText ? "mt-0" : "mt-7"}`}>
+                    <Link href={s.href} className="btn btn-primary">
+                      Explore
+                    </Link>
+                    <Link href="/book-test-drive" className="btn btn-ghost-light">
+                      Book a test drive
+                    </Link>
+                  </div>
                 </div>
-              ) : (
-                <h1 className="display mt-7 text-ink text-[clamp(2.4rem,5vw,4.5rem)]">
-                  {active.title}
-                </h1>
-              )}
-
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">{active.line}</p>
-
-              {active.price && (
-                <p className="num mt-7 text-3xl text-ink">
-                  from {active.price}
-                  <span className="ml-2 font-sans text-[11px] font-normal tracking-normal text-ink-soft">
-                    ex-showroom
-                  </span>
-                </p>
-              )}
-
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link href={active.href} className="btn btn-primary">
-                  Explore
-                </Link>
-                <Link href="/book-test-drive" className="btn btn-outline">
-                  Book a test drive
-                </Link>
-              </div>
+              ))}
             </div>
           </div>
         </div>
+
+        {/* ---------- edge arrows ---------- */}
+        <button
+          type="button"
+          onClick={() => go(index - 1)}
+          aria-label="Previous model"
+          className="absolute left-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-ink/35 text-white backdrop-blur-sm transition-colors hover:border-brand hover:bg-brand lg:left-5 lg:h-12 lg:w-12"
+        >
+          <svg width="16" height="13" viewBox="0 0 16 12" fill="none" aria-hidden>
+            <path d="M6.2 1 1.4 6l4.8 5M1.6 6H15" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => go(index + 1)}
+          aria-label="Next model"
+          className="absolute right-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-ink/35 text-white backdrop-blur-sm transition-colors hover:border-brand hover:bg-brand lg:right-5 lg:h-12 lg:w-12"
+        >
+          <svg width="16" height="13" viewBox="0 0 16 12" fill="none" aria-hidden>
+            <path d="M9.8 1 14.6 6l-4.8 5M14.4 6H1" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+        </button>
       </div>
 
-      {/* copy panel — mobile, below the photo */}
-      <div className="bg-surface-warm px-5 pb-10 pt-8 lg:hidden">
-        <div key={`m-${index}`} className="slide-up">
-          <p className="eyebrow text-brand">Authorised Citroën Dealer · Chennai</p>
-          {active.nameplate ? (
-            <Image
-              src={active.nameplate.replace(".png", "-dark.png")}
-              alt={active.title}
-              width={460}
-              height={140}
-              className="mt-5 h-auto max-h-11 w-auto max-w-[260px] object-contain object-left sm:max-h-14 sm:max-w-[320px]"
-            />
-          ) : (
-            <h1 className="display mt-5 text-3xl text-ink sm:text-4xl">{active.title}</h1>
-          )}
-          <p className="mt-4 text-base leading-relaxed text-ink-soft">{active.line}</p>
-          {active.price && (
-            <p className="num mt-5 text-2xl text-ink">
-              from {active.price}
-              <span className="ml-2 font-sans text-[11px] font-normal tracking-normal text-ink-muted">
-                ex-showroom
-              </span>
-            </p>
-          )}
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={active.href} className="btn btn-primary !px-7 !py-4">
-              Explore
-            </Link>
-            <Link href="/book-test-drive" className="btn btn-outline !px-7 !py-4">
-              Test drive
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* model tabs */}
-      <div className="border-t border-line bg-white">
-        <div className="shell">
-          <div className="flex items-stretch gap-2 overflow-x-auto md:gap-3">
-            {slides.map((s, i) => (
-              <button
-                key={s.title}
-                onClick={() => go(i)}
-                className="group min-w-[88px] flex-1 pb-4 pt-3 text-left"
-                aria-label={`Show ${s.title}`}
-                aria-current={i === index}
-              >
-                <span className="block h-[2px] w-full overflow-hidden bg-line">
-                  <span
-                    className="block h-full origin-left bg-brand"
-                    style={
-                      i === index
-                        ? {
-                            animation: paused ? "none" : `barFill ${DURATION}ms linear forwards`,
-                            transform: paused ? "scaleX(1)" : undefined,
-                          }
-                        : { transform: "scaleX(0)" }
-                    }
+      {/* ---------- copy, below the banner on phones and tablets ---------- */}
+      <div className="relative z-20 bg-ink px-5 pb-8 pt-7 lg:hidden">
+        {slides.map((s, i) => (
+          <div key={s.title} className={i === index ? "block" : "hidden"} aria-hidden={i !== index}>
+            {!s.bakedText && (
+              <>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-bright">
+                  Authorised Citroën Dealer · Chennai
+                </p>
+                {s.nameplate ? (
+                  <Image
+                    src={s.nameplate}
+                    alt={s.title}
+                    width={420}
+                    height={120}
+                    className="mt-3 h-auto max-h-9 w-auto max-w-[190px] object-contain object-left"
                   />
-                </span>
-                <span
-                  className={`mt-3 block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
-                    i === index ? "text-ink" : "text-ink-muted group-hover:text-ink-soft"
-                  }`}
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {s.title}
-                </span>
-              </button>
-            ))}
+                ) : (
+                  <h1
+                    className="mt-2 text-2xl leading-tight text-white"
+                    style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}
+                  >
+                    {s.title}
+                  </h1>
+                )}
+                <p className="mt-3 text-sm leading-relaxed text-white/70">{s.line}</p>
+                {s.price && (
+                  <p className="mt-3 text-white">
+                    <span className="text-[10px] uppercase tracking-[0.12em] text-white/55">
+                      Starts at{" "}
+                    </span>
+                    <span className="font-semibold">{s.price}</span>{" "}
+                    <span className="text-[10px] text-white/45">ex-showroom</span>
+                  </p>
+                )}
+              </>
+            )}
+            <div className="mt-5 flex gap-3">
+              <Link href={s.href} className="btn btn-primary flex-1 justify-center">
+                Explore
+              </Link>
+              <Link href="/book-test-drive" className="btn btn-ghost-light flex-1 justify-center">
+                Test drive
+              </Link>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
+
+      {/* ---------- tabs ---------- */}
+      <div className="relative z-20 grid grid-cols-3 gap-px border-t border-line-dark bg-ink lg:grid-cols-6">
+        {slides.map((s, i) => (
+          <button
+            key={s.title}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={`Show ${s.title}`}
+            aria-current={i === index}
+            className={`group relative px-3 py-4 text-left text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+              i === index ? "text-white" : "text-white/45 hover:text-brand-bright"
+            }`}
+          >
+            {i === index && !paused && !reduced && (
+              <span
+                key={`bar-${index}`}
+                className="absolute inset-x-0 top-0 h-[2px] origin-left bg-brand"
+                style={{ animation: `barFill ${DURATION}ms linear forwards` }}
+              />
+            )}
+            {i === index && (paused || reduced) && (
+              <span className="absolute inset-x-0 top-0 h-[2px] bg-brand" />
+            )}
+            <span className="line-clamp-1">{s.title}</span>
+          </button>
+        ))}
+      </div>
+
+      <span className="sr-only" aria-live="polite">
+        {slides[index].title}
+      </span>
     </section>
   );
 }

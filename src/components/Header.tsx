@@ -71,30 +71,7 @@ export default function Header() {
           : "border-b border-transparent bg-white"
       }`}
     >
-      {/* utility strip */}
-      <div className="hidden bg-ink text-white md:block">
-        <div className="shell flex h-10 items-center justify-between text-[11px]">
-          <p className="tracking-wide text-white/55">
-            Authorised Citroën Dealer · Nungambakkam · Chitlapakkam
-          </p>
-          <div className="flex items-center gap-6">
-            <a
-              href={`https://wa.me/${SITE.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/70 transition-colors hover:text-white"
-            >
-              WhatsApp
-            </a>
-            <span className="h-3 w-px bg-white/20" />
-            <a href={`tel:${SITE.phone}`} className="font-semibold text-white">
-              {SITE.phoneDisplay}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="shell flex h-20 items-center gap-6 md:h-24">
+      <div className="shell flex h-16 items-center gap-6 md:h-[72px]">
         <Link href="/" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-4">
           <Image
             src="/brand/citroen-black.png"
@@ -102,16 +79,16 @@ export default function Header() {
             width={120}
             height={99}
             priority
-            className="h-10 w-auto md:h-11"
+            className="h-8 w-auto md:h-9"
           />
-          <span className="h-9 w-px bg-line md:h-10" />
+          <span className="h-7 w-px bg-line md:h-8" />
           <Image
             src="/brand/vtk.png"
             alt="VTK Automobiles"
             width={468}
             height={290}
             priority
-            className="h-10 w-auto md:h-11"
+            className="h-8 w-auto md:h-9"
           />
         </Link>
 
@@ -162,7 +139,7 @@ export default function Header() {
         <div className="ml-auto flex items-center gap-3 lg:ml-6">
           <a
             href={`tel:${SITE.phone}`}
-            className="hidden text-sm font-semibold text-ink sm:block md:hidden"
+            className="hidden text-sm font-semibold text-ink transition-colors hover:text-brand sm:block"
           >
             {SITE.phoneDisplay}
           </a>

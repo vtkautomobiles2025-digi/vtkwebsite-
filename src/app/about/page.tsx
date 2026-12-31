@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SHOWROOMS } from "@/lib/showrooms";
+import { SALES_LOCATIONS } from "@/lib/showrooms";
 import { SITE } from "@/lib/site";
 import JsonLd from "@/components/schema/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -89,7 +89,7 @@ export default function AboutPage() {
               </dl>
             </div>
 
-            {SHOWROOMS.map((s) => (
+            {SALES_LOCATIONS.map((s) => (
               <div key={s.slug} className="rounded-2xl border border-line bg-white p-7">
                 <h3 className="display text-lg">{s.shortName}</h3>
                 {s.reviewCount > 0 && (

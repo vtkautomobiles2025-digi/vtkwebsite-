@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SHOWROOMS } from "@/lib/showrooms";
+import { SALES_LOCATIONS } from "@/lib/showrooms";
 import { SITE } from "@/lib/site";
 import EnquiryForm from "@/components/EnquiryForm";
 import JsonLd from "@/components/schema/JsonLd";
@@ -33,7 +33,7 @@ export default function ContactPage() {
 
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div className="space-y-6">
-            {SHOWROOMS.map((s) => (
+            {SALES_LOCATIONS.map((s) => (
               <div key={s.slug} className="rounded-2xl border border-line p-7">
                 <h2 className="display text-xl">{s.name}</h2>
                 <p className="mt-1.5 text-xs font-semibold text-brand">{s.type}</p>

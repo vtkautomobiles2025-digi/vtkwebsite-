@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MODELS } from "@/lib/models";
-import { SHOWROOMS } from "@/lib/showrooms";
+import { SALES_LOCATIONS } from "@/lib/showrooms";
 import EnquiryForm from "@/components/EnquiryForm";
 import JsonLd from "@/components/schema/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -64,7 +64,7 @@ export default function TestDrivePage() {
             </div>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {SHOWROOMS.map((s) => (
+              {SALES_LOCATIONS.map((s) => (
                 <div key={s.slug} className="rounded-xl border border-line p-5">
                   <p className="font-semibold">{s.shortName}</p>
                   <p className="mt-1 text-xs text-ink-muted">{s.hours}</p>

@@ -33,6 +33,8 @@ export type CarModel = {
   cutout: string;
   /** Official Citroën brochure PDF, served from /public/brochures. */
   brochure: string;
+  /** 2.5:1 hero banner, 1920x768. */
+  banner: string;
   /** object-position for the wide hero banner */
   focalHero: string;
   /** object-position for the taller showcase panel */
@@ -74,6 +76,7 @@ export const MODELS: CarModel[] = [
     imageWide: "/images/models/basalt-x-wide.jpg",
     cutout: "/images/cutouts/basalt-x.png",
     brochure: "/brochures/citroen-basalt-x-brochure.pdf",
+    banner: "/images/banners/basalt-x.jpg",
     focalHero: "52% 52%",
     focalPanel: "30% 50%",
     gallery: [
@@ -196,6 +199,7 @@ export const MODELS: CarModel[] = [
     imageWide: "/images/models/aircross-x-wide.jpg",
     cutout: "/images/cutouts/aircross-x.png",
     brochure: "/brochures/citroen-aircross-x-brochure.pdf",
+    banner: "/images/banners/aircross-x.jpg",
     focalHero: "50% 46%",
     focalPanel: "26% 50%",
     gallery: [
@@ -322,6 +326,7 @@ export const MODELS: CarModel[] = [
     imageWide: "/images/models/c3-x-wide.jpg",
     cutout: "/images/cutouts/c3-x.png",
     brochure: "/brochures/citroen-c3-x-brochure.pdf",
+    banner: "/images/banners/c3-x.jpg",
     focalHero: "50% 54%",
     focalPanel: "28% 56%",
     gallery: [
@@ -453,6 +458,7 @@ export const MODELS: CarModel[] = [
     imageWide: "/images/models/e-c3-x-wide.jpg",
     cutout: "/images/cutouts/e-c3-x.png",
     brochure: "/brochures/citroen-e-c3-x-brochure.pdf",
+    banner: "/images/banners/e-c3-x.jpg",
     focalHero: "50% 56%",
     focalPanel: "34% 50%",
     gallery: [
@@ -571,6 +577,7 @@ export const MODELS: CarModel[] = [
     imageWide: "/images/models/c5-aircross-wide.jpg",
     cutout: "/images/cutouts/c5-aircross.png",
     brochure: "/brochures/citroen-c5-aircross-brochure.pdf",
+    banner: "/images/banners/c5-aircross.jpg",
     imageHero: "/images/models/c5-aircross-hero.jpg",
     focalHero: "50% 50%",
     focalPanel: "42% 50%",

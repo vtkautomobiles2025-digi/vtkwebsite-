@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import LocationPanel from "@/components/LocationPanel";
-import { SHOWROOMS } from "@/lib/showrooms";
+import { SALES_LOCATIONS } from "@/lib/showrooms";
 import JsonLd from "@/components/schema/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 import { Section, SectionHead, Breadcrumbs, Pill } from "@/components/ui";
@@ -29,10 +29,10 @@ export default function ShowroomsPage() {
         <SectionHead
           eyebrow="Visit Us"
           title="Citroën showrooms & service in Chennai"
-          lead="A showroom in the city centre at Nungambakkam, a full sales-and-service site at Chitlapakkam, and a workshop at Kattupakkam."
+          lead="A showroom in the city centre at Nungambakkam and a full sales-and-service site at Chitlapakkam."
         />
         <div className="grid gap-8 lg:grid-cols-2">
-          {SHOWROOMS.map((s) => (
+          {SALES_LOCATIONS.map((s) => (
             <div key={s.slug} className="card p-0">
               {s.photo ? (
                 <div className="relative aspect-[16/9] overflow-hidden">

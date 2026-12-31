@@ -64,7 +64,7 @@ export function SectionHead({
 /** Spacer + breadcrumb for inner pages (the header is fixed). */
 export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="shell pt-28 md:pt-44">
+    <nav aria-label="Breadcrumb" className="shell pt-24 md:pt-28">
       <ol className="flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-ink-muted">
         {trail.map((t, i) => (
           <li key={t.path} className="flex items-center gap-1.5">

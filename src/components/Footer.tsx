@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MODELS } from "@/lib/models";
-import { SHOWROOMS } from "@/lib/showrooms";
+import { SALES_LOCATIONS, SERVICE_LOCATIONS } from "@/lib/showrooms";
 import { SITE, PRICE_DISCLAIMER } from "@/lib/site";
 
 export default function Footer() {
@@ -62,7 +62,7 @@ export default function Footer() {
           <div>
             <h3 className="eyebrow mb-4 text-white">Showrooms</h3>
             <div className="space-y-6">
-              {SHOWROOMS.map((s) => (
+              {SALES_LOCATIONS.map((s) => (
                 <div key={s.slug} className="text-sm">
                   <Link
                     href={`/showroom/${s.slug}`}
@@ -80,6 +80,23 @@ export default function Footer() {
                   <p className="mt-1 text-xs text-white/40">{s.hours}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-7 border-t border-line-dark pt-5">
+              <h3 className="eyebrow mb-2 text-white">Service</h3>
+              <p className="text-sm leading-relaxed">
+                {SERVICE_LOCATIONS.map((s, i) => (
+                  <span key={s.slug}>
+                    {i > 0 && " · "}
+                    <Link href={`/showroom/${s.slug}`} className="hover:text-white">
+                      {s.shortName}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+              <a href={`tel:${SITE.servicePhone}`} className="mt-1.5 inline-block text-sm hover:text-white">
+                {SITE.servicePhoneDisplay}
+              </a>
             </div>
           </div>
         </div>

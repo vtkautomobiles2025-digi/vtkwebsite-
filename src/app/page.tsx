@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import LocationPanel from "@/components/LocationPanel";
 import { MODELS } from "@/lib/models";
-import { SHOWROOMS } from "@/lib/showrooms";
+import { SALES_LOCATIONS, SHOWROOMS } from "@/lib/showrooms";
 import { SITE } from "@/lib/site";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import ModelShowcase from "@/components/ModelShowcase";
@@ -36,15 +36,17 @@ const HOME_FAQS = [
 
 const SLIDES: Slide[] = [
   {
-    image: "/images/hero-lineup.jpg",
+    image: "/images/banners/lineup.jpg",
     title: "Citroën in Chennai",
     line: "Two showrooms, the full range on the floor, and a team that will tell you which car actually fits your driving.",
     href: "/models",
     position: "50% 55%",
   },
   ...MODELS.map((m) => ({
-    image: m.imageHero ?? m.imageWide,
+    image: m.banner,
     nameplate: m.nameplate,
+    // the official C5 banner carries Citroën's own headline, so no overlay copy
+    bakedText: m.slug === "c5-aircross",
     title: m.name,
     line: m.heroLine,
     price: m.priceFrom,
@@ -162,7 +164,7 @@ export default function HomePage() {
               l: "Google rating",
               d: `Across ${REVIEWS} reviews from customers at our Chennai locations.`,
             },
-            { n: "3", l: "Locations", d: "Nungambakkam, Chitlapakkam and the Kattupakkam workshop." },
+            { n: "2", l: "Showrooms", d: "Nungambakkam and Chitlapakkam, with service at Chitlapakkam and Kattupakkam." },
             { n: "5", l: "Models on display", d: "The full Citroën range, with test drives from both showrooms." },
             { n: "100%", l: "Genuine parts", d: "Factory-trained technicians and Citroën-supplied components only." },
           ].map((x) => (
@@ -181,11 +183,11 @@ export default function HomePage() {
       <Section alt>
         <SectionHead
           eyebrow="Find us"
-          title="Three locations across Chennai"
-          lead="City centre, South Chennai or the western suburbs — whichever is closer, the same range and the same standards."
+          title="Two showrooms across Chennai"
+          lead="City centre or South Chennai — whichever is closer, the same range and the same standards."
         />
         <div className="grid gap-8 lg:grid-cols-2">
-          {SHOWROOMS.map((s) => (
+          {SALES_LOCATIONS.map((s) => (
             <div key={s.slug} className="card group overflow-hidden">
               <div className="relative aspect-[16/9] overflow-hidden">
                 {s.photo ? (

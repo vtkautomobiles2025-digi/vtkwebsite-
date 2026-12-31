@@ -55,7 +55,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
       <JsonLd data={faqSchema(model.faqs)} />
 
       {/* ---------- HERO (dark band, whole car) ---------- */}
-      <section className="bg-ink pt-20 md:pt-36">
+      <section className="bg-ink pt-[72px] md:pt-[88px]">
         <div className="shell">
           <div className="grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
             <div>

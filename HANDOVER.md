@@ -228,3 +228,55 @@ brand search.
 | OMR / Sholinganallur | Still unconfirmed whether it is a VTK site |
 | Social URLs | `SITE.social` still points at bare instagram.com / facebook.com / youtube.com |
 | Kattupakkam photo | Supplied file was named `Modern_Multi-Brand_Dealership_Facade.png` — confirm it is the real building |
+
+
+## Hero banners — 31 December 2026
+
+The hero now runs on 2.5:1 banners (1920x768) in `public/images/banners/`,
+one per model plus `lineup.jpg`. Each model's is set as `banner` in
+`src/lib/models.ts`. Matching the banners' own ratio means nothing is cropped
+on desktop; on phones the band goes portrait and crops to the car.
+
+The C5 Aircross banner is Citroën's own and carries its headline inside the
+image, so that slide is flagged `bakedText` in `src/app/page.tsx` — the overlay
+copy is suppressed and only the two buttons show, moved to the foot of the
+banner so they clear the car.
+
+### Image provenance — needs the client's attention
+
+The C5 Aircross banner is a genuine Citroën asset. The other four
+(Basalt X, Aircross X, C3 X, e-C3 X) were supplied as AI-generated images and
+carry visible errors:
+
+- **Basalt X**: the CITROEN wordmark on the boot is malformed, the double-chevron
+  logo is distorted, "BASALT X" appears both on the boot lid and as the number
+  plate, and the tail lights do not match the production car.
+- **Aircross X**: the chevron on the grille is warped and the grille slats are
+  irregular.
+
+This was raised with the client, who chose to proceed. For an authorised
+dealer these carry brand-compliance risk with Citroen/Stellantis and
+misrepresent the product. Replacing them is a one-line change per model —
+swap the file in `public/images/banners/` or repoint `banner` in models.ts.
+28 genuine photographs extracted from the official brochures are already in
+`public/images/models/` if real imagery is wanted instead.
+
+
+## Locations — 31 December 2026
+
+Kattupakkam is a service workshop, not a showroom, so it no longer appears in
+any showroom listing. `SALES_LOCATIONS` (Nungambakkam, Chitlapakkam) drives the
+home page, /showrooms, /contact, /about, /book-test-drive and the footer's
+Showrooms column. `SERVICE_LOCATIONS` (Chitlapakkam, Kattupakkam) drives the
+service page and a new Service block in the footer.
+
+`/showroom/kattupakkam` stays live and is still listed in the sitemap and the
+AutoDealer schema, so Google continues to index the workshop as a location —
+it is simply no longer presented to customers as a place to buy a car.
+
+Header: the dark utility strip above the nav was removed and the header
+reduced to 64px (72px on desktop). The phone number moved into the header row.
+
+Hero: now runs on 2.5:1 banners. On phones the banner shows whole with the
+nameplate, copy and buttons on a dark panel underneath, rather than cropping
+the banner to a portrait slice.
